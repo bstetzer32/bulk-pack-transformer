@@ -6,6 +6,7 @@ const { Pool } = require('pg');
 const { version } = require('./package.json');
 const Data = require('./src/data');
 const { processPlanter, processDevice, processCapture } = require('./helper');
+const { keycloakAuth } = require('./src/keycloakAuth');
 
 const config = require('./config/config');
 
@@ -26,6 +27,9 @@ const port = process.env.NODE_PORT || 3005;
 
 app.use(bodyParser.urlencoded({ extended: false })); // parse application/x-www-form-urlencoded
 app.use(bodyParser.json()); // parse application/json
+
+// Require authentication on all POST/PUT routes
+app.use(keycloakAuth);
 
 // Optional fallthrough error handler
 app.use((err, req, res, next) => {
